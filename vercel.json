@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "functions": {
+    "api/**/*.ts": {
+      "runtime": "@vercel/node@5",
+      "memory": 512,
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    { "path": "/api/cron/stale", "schedule": "0 0 * * *" }
+  ]
+}

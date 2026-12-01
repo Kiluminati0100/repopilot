@@ -1,0 +1,69 @@
+# Sample RepoPilot configuration.
+#
+# Drop this file at .github/repopilot.yml in any repo where RepoPilot is
+# installed. Every field is optional — uncomment and edit only what you
+# want to change. Missing fields fall back to the defaults in src/config.ts.
+
+# ──────────────────────────────────────────────────────────────────────────
+# PR Size Labeler
+# ──────────────────────────────────────────────────────────────────────────
+pr_size:
+  enabled: true
+  labels:
+    xs: "size/XS"
+    s: "size/S"
+    m: "size/M"
+    l: "size/L"
+    xl: "size/XL"
+  # Upper bound (inclusive) of total lines changed for each bucket.
+  thresholds:
+    xs: 10
+    s: 30
+    m: 100
+    l: 500
+    xl: 1000
+  # When true, posts an updatable comment with a +/− breakdown table.
+  comment: true
+
+# ──────────────────────────────────────────────────────────────────────────
+# Auto-Labeler
+# ──────────────────────────────────────────────────────────────────────────
+auto_label:
+  enabled: true
+  # Labels always applied (in addition to any rule matches).
+  defaults: []
+  # Custom rules in addition to (or replacing) the built-in defaults.
+  # Built-ins: bug, enhancement, docs, frontend, backend, test, dependencies, ci
+  rules:
+    - label: "breaking"
+      match: "title"          # "title" | "body" | "files"
+      pattern: "\\b(breaking|major)\\b"
+      flags: "i"
+    - label: "infrastructure"
+      match: "files"
+      pattern: "(^|/)(terraform|ansible|\\.infra|infra/)"
+    - label: "design"
+      match: "files"
+      pattern: "\\.(fig|sketch|svg|png|jpg|jpeg|gif|webp)$"
+
+# ──────────────────────────────────────────────────────────────────────────
+# Stale Closer
+# ──────────────────────────────────────────────────────────────────────────
+stale:
+  enabled: true
+  days_until_stale: 60
+  days_until_close: 7
+  stale_label: "stale"
+  exempt_labels:
+    - "pinned"
+    - "security"
+    - "good first issue"
+    - "help wanted"
+  stale_message: |
+    This item has been inactive for {{days}} days and is being marked as stale.
+    It will be closed in {{close_days}} days unless there is new activity.
+    Add a comment or remove the `stale` label to keep it open.
+  close_message: |
+    This item was closed automatically after {{close_days}} days of inactivity
+    since being marked stale. Feel free to reopen if it is still relevant.
+  operations_per_run: 30

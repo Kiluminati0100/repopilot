@@ -1,0 +1,26 @@
+{
+  "name": "RepoPilot",
+  "url": "https://repopilot.vercel.app",
+  "hook_attributes": {
+    "url": "https://repopilot.vercel.app/api/webhook"
+  },
+  "redirect_url": "https://repopilot.vercel.app/installed.html",
+  "setup_url": "https://repopilot.vercel.app/setup.html",
+  "description": "All-in-one GitHub App: PR size labels, auto-labeler, and stale closer. Configure per repo via .github/repopilot.yml.",
+  "public": true,
+  "default_events": [
+    "pull_request",
+    "issues",
+    "issue_comment"
+  ],
+  "default_permissions": {
+    "issues": "write",
+    "pull_requests": "write",
+    "metadata": "read",
+    "contents": "read",
+    "single_file": "read"
+  },
+  "callback_urls": [
+    "https://repopilot.vercel.app/callback.html"
+  ]
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installed — RepoPilot</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: #0d1117; color: #e6edf3; margin: 0; padding: 80px 20px; text-align: center; }
+    .check { width: 72px; height: 72px; border-radius: 50%; background: rgba(63,185,80,0.15); display: grid; place-items: center; margin: 0 auto 24px; font-size: 36px; color: #3fb950; }
+    h1 { font-size: 28px; margin: 0 0 12px; }
+    p { color: #9198a1; max-width: 480px; margin: 0 auto 32px; }
+    .btn { display: inline-block; padding: 10px 20px; border-radius: 6px; background: #2f81f7; color: white; text-decoration: none; font-weight: 600; }
+    .next { text-align: left; max-width: 560px; margin: 32px auto 0; background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 24px; }
+    .next h2 { font-size: 16px; margin: 0 0 12px; }
+    .next ol { color: #c9d1d9; padding-left: 20px; }
+    .next li { margin-bottom: 8px; line-height: 1.6; }
+    code { background: #0d1117; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="check">✓</div>
+  <h1>RepoPilot is installed</h1>
+  <p>Open a pull request in any of your selected repositories and watch the size label and breakdown comment appear within seconds.</p>
+  <a class="btn" href="https://github.com">Go to GitHub →</a>
+
+  <div class="next">
+    <h2>What's next?</h2>
+    <ol>
+      <li>Open a new pull request — you'll see a <code>size/M</code> label (or similar) appear automatically.</li>
+      <li>(Optional) Drop <code>.github/repopilot.yml</code> in your repo to tune thresholds, rules, and stale windows.</li>
+      <li>Stale issues will be swept daily at midnight UTC — no action needed from you.</li>
+      <li>To disable any feature, set <code>enabled: false</code> under that feature's key in the config.</li>
+    </ol>
+  </div>
+</body>
+</html>

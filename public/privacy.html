@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — RepoPilot</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #0d1117; color: #e6edf3; line-height: 1.7; margin: 0; padding: 40px 20px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: 32px; margin: 0 0 8px; }
+    .updated { color: #9198a1; font-size: 14px; margin-bottom: 32px; }
+    h2 { font-size: 20px; margin-top: 32px; }
+    p, li { color: #c9d1d9; }
+    a { color: #2f81f7; }
+    code { background: #161b22; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    .back { display: inline-block; margin-bottom: 24px; color: #9198a1; text-decoration: none; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to RepoPilot</a>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 2026-12-01</p>
+
+    <p>RepoPilot is a GitHub App that processes repository events (pull requests, issues, scheduled cron) to apply labels and post comments on your behalf. This policy explains what we touch and what we don't.</p>
+
+    <h2>1. What data we access</h2>
+    <p>When installed, RepoPilot requests the following GitHub permissions:</p>
+    <ul>
+      <li><strong>Issues (write)</strong> — to add/remove labels and post comments on issues and pull requests.</li>
+      <li><strong>Pull requests (write)</strong> — to list changed files and apply labels.</li>
+      <li><strong>Contents (read)</strong> — to read <code>.github/repopilot.yml</code> from your repository.</li>
+      <li><strong>Metadata (read)</strong> — required baseline permission.</li>
+    </ul>
+    <p>RepoPilot only operates on repositories you explicitly select during installation. We never read source code beyond the config file path above.</p>
+
+    <h2>2. What data we store</h2>
+    <p><strong>Nothing.</strong> RepoPilot is stateless. We do not persist any repository contents, issue text, user data, or token caches. Every webhook invocation reads what it needs, performs the requested action via the GitHub API, and discards everything. There is no database, no analytics, no telemetry.</p>
+
+    <h2>3. Logs</h2>
+    <p>Application logs are produced for debugging and may include repository names, issue/PR numbers, label names, and the matched rules. These logs are retained by the hosting platform (Vercel) per their default log retention policy and are not shared with third parties. Logs never include your source code or issue bodies.</p>
+
+    <h2>4. Authentication &amp; secrets</h2>
+    <p>RepoPilot authenticates to GitHub using a short-lived installation token obtained via signed JWT. Tokens are kept in memory only for the duration of a single webhook delivery and are not written to disk. Your <code>WEBHOOK_SECRET</code> and private key are stored encrypted in the hosting platform's environment variable store and never leave that boundary.</p>
+
+    <h2>5. Third parties</h2>
+    <p>RepoPilot's only third-party dependency is GitHub (for the API) and Vercel (for hosting). No other services receive your data.</p>
+
+    <h2>6. Removing access</h2>
+    <p>You can uninstall RepoPilot at any time from <em>Settings → Integrations → Applications</em> in your GitHub account or organization. Uninstalling revokes all tokens immediately. Because we store nothing, no further cleanup is required on our side.</p>
+
+    <h2>7. Contact</h2>
+    <p>For privacy questions or data requests, open an issue in the <a href="https://github.com/Kiluminati0100/repopilot">source repository</a>.</p>
+  </div>
+</body>
+</html>
