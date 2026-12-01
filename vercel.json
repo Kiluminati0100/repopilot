@@ -3,9 +3,7 @@
   "framework": null,
   "functions": {
     "api/**/*.ts": {
-      "runtime": "@vercel/node@5",
-      "memory": 512,
-      "maxDuration": 60
+      "memory": 512
     }
   },
   "crons": [
